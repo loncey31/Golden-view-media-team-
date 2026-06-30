@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        /* Define our light and dark variables */
+        :root {
+            --bg-color: #1a1a1a;
+            --section-bg: #262626;
+            --card-bg: #333;
+            --text-color: #fff;
+            --accent-color: #00ffcc;
+            --border-color: #444;
+        }
+
+        .light-mode {
+            --bg-color: #f0f2f5;
+            --section-bg: #ffffff;
+            --card-bg: #f8f9fa;
+            --text-color: #1a1a1a;
+            --accent-color: #0066cc;
+            --border-color: #dddddd;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.3s, color 0.3s; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: var(--text-color); line-height: 1.6; padding: 20px; }
+        
+        header { text-align: center; padding: 40px 0; border-bottom: 2px solid var(--border-color); position: relative; }
+        h1 { color: var(--accent-color); margin-bottom: 10px; }
+        
+        /* Toggle Button Style */
+        .theme-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px 15px;
+            background: var(--accent-color);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        section { max-width: 800px; margin: 40px auto; padding: 20px; background: var(--section-bg); border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: var(--accent-color); margin-bottom: 15px; border-left: 4px solid var(--accent-color); padding-left: 10px; }
+        .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .project-card { background: var(--card-bg); padding: 15px; border-radius: 6px; border: 1px solid var(--border-color); }
+        .project-card h3 { color: var(--accent-color); margin-bottom: 5px; }
+        
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, textarea, button { padding: 10px; border-radius: 4px; border: none; font-size: 1rem; }
+        input, textarea { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); }
+        button[type="submit"] { background: var(--accent-color); color: #1a1a1a; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="theme-btn" id="themeToggle">Toggle Mode</button>
+        <h1>Your Name</h1>
+        <p>Developer & Creator</p>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Hi! I am a passionate developer currently building and hosting websites directly from my mobile device using Termux and Node.js.</p>
+    </section>
+
+    <section id="portfolio">
+        <h2>My Projects</h2>
+        <div class="projects">
+            <div class="project-card">
+                <h3>Termux Server</h3>
+                <p>A lightweight local Node.js web server configured completely inside Android.</p>
+            </div>
+            <div class="project-card">
+                <h3>Personal Site</h3>
+                <p>This beautiful, responsive portfolio website showcasing my skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <script>
+        const toggleBtn = document.getElementById('themeToggle');
+        
+        // Listen for user clicks on the toggle button
+        toggleBtn.addEventListener('click', () => {
+            // Toggle the 'light-mode' class on the body element
+            document.body.classList.toggle('light-mode');
+        });
+
+        // Simple form handling alert
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault(); // Stop page from refreshing
+            alert('Awesome! Your message has been sent successfully.');
+            e.target.reset(); // Clear the form fields
+        });
+    </script>
+
+</body>
+</html>
+
+
+    <section id="contact" class="contact">
+        <h2>Work With Golden Vision</h2>
+        <p>Ready to start your media production? Call us or send a message directly.</p>
+        
+        <div class="contact-info">
+            <p>📞 <strong>Phone:</strong> <a href="tel:+263787371041">0787371041</a></p>
+            <p>📱 <strong>WhatsApp:</strong> <a href="https://wa.me/263788287119">+263 788 287 119</a></p>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent to Golden Vision!');">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email Address" required>
+            <textarea placeholder="Describe your video or photo project..." rows="5" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>Our Featured Work</h2>
+        <p>Capturing the moments that matter most—from church events to Lobola celebrations.</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="media-placeholder">📸</div>
+                <h3>Church Events</h3>
+                <p>High-quality coverage of services, choirs, and community gatherings.</p>
+            </div>
+            <div class="gallery-item">
+                <div class="media-placeholder">💍</div>
+                <h3>Lobola & Traditional Days</h3>
+                <p>Beautiful, respectful photography celebrating family traditions and unions.</p>
+            </div>
+            <div class="gallery-item">
+                <div class="media-placeholder">🎂</div>
+                <h3>Birthdays & Parties</h3>
+                <p>Vibrant, energetic shots that make your special moments live forever.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2>Choose Your Package</h2>
+        <p>Transparent pricing with no hidden fees. Special discounts for upcoming Lobola and Church events!</p>
+        
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Event Promo</h3>
+                <div class="price">Contact Us</div>
+                <ul>
+                    <li>✨ Birthdays & Church Events</li>
+                    <li>📸 High-Res Digital Photos</li>
+                    <li>⏱️ Up to 3 Hours Coverage</li>
+                    <li>🚚 Fast 48-Hour Delivery</li>
+                </ul>
+                <a href="#contact" class="price-btn">Book Event</a>
+            </div>
+
+            <div class="price-card premium">
+                <div class="badge">Most Popular</div>
+                <h3>Golden Vision Royal</h3>
+                <div class="price">Contact Us</div>
+                <ul>
+                    <li>💍 Lobola & Traditional Days</li>
+                    <li>🎥 Full Cinematic Video Highlights</li>
+                    <li>📸 Unlimited Premium Photos</li>
+                    <li>⏱️ Full Day Coverage</li>
+                </ul>
+                <a href="https://wa.me/263788287119" class="price-btn gold-btn">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+    <section id="pricing" class="pricing">
+        <h2>Choose Your Package</h2>
+        <p>Transparent pricing with no hidden fees. Special discounts for upcoming Lobola and Church events!</p>
+        
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Event Promo</h3>
+                <div class="price">Contact Us</div>
+                <ul>
+                    <li>✨ Birthdays & Church Events</li>
+                    <li>📸 High-Res Digital Photos</li>
+                    <li>⏱️ Up to 3 Hours Coverage</li>
+                    <li>🚚 Fast 48-Hour Delivery</li>
+                </ul>
+                <a href="#contact" class="price-btn">Book Event</a>
+            </div>
+
+            <div class="price-card premium">
+                <div class="badge">Most Popular</div>
+                <h3>Golden Vision Royal</h3>
+                <div class="price">Contact Us</div>
+                <ul>
+                    <li>💍 Lobola & Traditional Days</li>
+                    <li>🎥 Full Cinematic Video Highlights</li>
+                    <li>📸 Unlimited Premium Photos</li>
+                    <li>⏱️ Full Day Coverage</li>
+                </ul>
+                <a href="https://wa.me/263788287119" class="price-btn gold-btn">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden View Media | Home</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css">
+</head>
+<body>
+    <header>
+        <h1>Golden View Media</h1>
+        <nav>
+            <a href="index.html">Home</a> | 
+            <a href="services.html">Services</a> | 
+            <a href="contact.html">Let's Create</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Capturing Your Brand From Every Angle</h2>
+        <p>At Golden View Media, we help small-scale businesses scale into industry leaders through cinematic video production, stunning photography, and high-impact digital campaigns. We don't just capture images; we tell your story.</p>
+        
+        <blockquote>"Golden View Media completely transformed our online presence. Our commercial went viral locally, and bookings have been full ever since!" <br>— <em>The Horizon Cafe</em></blockquote>
+
+        <p><a href="contact.html"><strong>Book Your Discovery Call Today →</strong></a></p>
+    </main>
+</body>
+</html>
+
